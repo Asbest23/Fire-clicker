@@ -296,7 +296,16 @@
             }
         }
 
-    </style>
+    
+        /* v3.2 compact corner branding */
+        #brandBadge { min-height:48px; transition:background .2s ease,border-color .2s ease; }
+        .brand-flame-btn { background:radial-gradient(circle,rgba(249,115,22,.24),rgba(127,29,29,.12)); border:1px solid rgba(251,146,60,.28); cursor:pointer; transition:transform .18s ease,box-shadow .18s ease; }
+        .brand-flame-btn:active { transform:scale(.92); }
+        .brand-flame-btn:hover { box-shadow:0 0 20px rgba(249,115,22,.28); }
+        .brand-reveal-text { animation:brandReveal .22s ease-out both; }
+        @keyframes brandReveal { from { opacity:0; transform:translateX(-7px); } to { opacity:1; transform:translateX(0); } }
+        @media(max-width:420px) { #brandRevealText h1 { font-size:12px; } #brandRevealText #headerHint { display:none; } }
+</style>
 </head>
 <body class="mobile-menu-collapsed flex flex-col lg:flex-row w-full h-full overflow-hidden">
 
@@ -310,16 +319,16 @@
 
         <!-- ВЕРХНЯЯ ПАНЕЛЬ: БРЕНДИНГ, КОМБО И НАСТРОЙКИ -->
         <header class="relative z-10 p-2.5 sm:p-4 flex items-start justify-between gap-2 pointer-events-none">
-            <div class="obsidian-panel px-3 py-2 sm:px-4 sm:py-2.5 rounded-2xl flex items-center gap-2.5 pointer-events-auto">
-                <div id="stageDot" class="w-3.5 h-3.5 rounded-full bg-amber-500 shadow-[0_0_12px_#f59e0b] shrink-0 transition-colors duration-300"></div>
-                <div>
-                    <div class="flex items-center gap-1.5 flex-wrap">
-                        <h1 class="text-sm sm:text-lg font-black tracking-tight text-white leading-none">
-                            Огонь Кликер
-                        </h1>
-                        <span class="px-1.5 py-0.5 text-[10px] font-extrabold tracking-wider rounded bg-gradient-to-r from-amber-500/25 to-orange-600/30 text-amber-300 border border-amber-400/30">
-                            Автор: Asbest23
-                        </span>
+            <div id="brandBadge" class="obsidian-panel rounded-2xl flex items-center gap-2 pointer-events-auto p-1.5">
+                <button id="brandRevealBtn" type="button" aria-label="Показать название игры" aria-expanded="false" class="brand-flame-btn relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center text-2xl sm:text-3xl" title="Огонь Кликер">
+                    🔥
+                    <span id="stageDot" class="absolute bottom-1 right-1 w-2.5 h-2.5 rounded-full bg-amber-500 shadow-[0_0_10px_#f59e0b] transition-colors duration-300 border border-black/50"></span>
+                </button>
+                <div id="brandRevealText" class="brand-reveal-text hidden pr-3 py-1">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h1 class="text-sm sm:text-lg font-black tracking-tight text-white leading-none">Огонь Кликер</h1>
+                        <span class="text-[10px] font-extrabold tracking-wide text-amber-300">by Asbest</span>
+                        <span class="text-[9px] text-gray-500 font-bold">v3.2</span>
                     </div>
                     <div class="flex items-center gap-2 mt-1 text-[10px] sm:text-xs text-gray-400">
                         <span id="phoenixBadge" class="hidden text-amber-300 font-bold">🔥 Угли Феникса: <span id="phoenixCountTop">0</span> (+<span id="phoenixBonusTop">0</span>%)</span>
@@ -3153,6 +3162,18 @@
 
             // Меню можно свернуть и на телефоне, и на компьютере.
             // На телефоне оно изначально закрыто, на компьютере — открыто.
+            // v3.2: tap the corner flame to reveal or hide the game title and author.
+            const brandRevealBtn = document.getElementById('brandRevealBtn');
+            const brandRevealText = document.getElementById('brandRevealText');
+            if (brandRevealBtn && brandRevealText) {
+                brandRevealBtn.addEventListener('click', () => {
+                    const isOpen = !brandRevealText.classList.contains('hidden');
+                    brandRevealText.classList.toggle('hidden', isOpen);
+                    brandRevealBtn.setAttribute('aria-expanded', String(!isOpen));
+                    brandRevealBtn.setAttribute('aria-label', isOpen ? 'Показать название игры' : 'Скрыть название игры');
+                });
+            }
+
             const mobileMenuToggle = document.getElementById('mobileMenuToggle');
             function setMobileMenuOpen(isOpen) {
                 document.body.classList.toggle('mobile-menu-collapsed', !isOpen);
