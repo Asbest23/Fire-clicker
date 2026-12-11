@@ -2858,17 +2858,6 @@
                     : worldTier >= 4 ? ['#1e3a8a','#38bdf8','#bae6fd']
                     : worldTier >= 2 ? ['#78350f','#d97706','#fcd34d']
                     : ['#272b36','#4b5563','#9ca3af'];
-                ctx.save();
-                ctx.globalAlpha = 0.22 + Math.min(0.35, worldTier * 0.018);
-                const pedestalGrad = ctx.createLinearGradient(bx - bw * 0.5, by, bx + bw * 0.5, by + bh);
-                pedestalGrad.addColorStop(0, pedestalPalette[0]);
-                pedestalGrad.addColorStop(0.55, pedestalPalette[1]);
-                pedestalGrad.addColorStop(1, pedestalPalette[2]);
-                ctx.fillStyle = pedestalGrad;
-                ctx.beginPath();
-                ctx.roundRect(bx - bw * 0.5, by - 4, bw, bh * 0.58, [4, 4, 14, 14]);
-                ctx.fill();
-                ctx.restore();
 
                 ctx.beginPath();
                 ctx.ellipse(bx, by + bh * 0.72, bw * 0.62, 10, 0, 0, Math.PI * 2);
@@ -2883,6 +2872,17 @@
                 ctx.roundRect(bx - bw * 0.5, by - 4, bw, bh * 0.58, [4, 4, 14, 14]);
                 ctx.clip();
                 ctx.drawImage(textures.metalCanvas, bx - bw * 0.5, by - 4, bw, bh * 0.58);
+                ctx.restore();
+                ctx.save();
+                ctx.globalAlpha = 0.30 + Math.min(0.32, worldTier * 0.018);
+                const pedestalGrad = ctx.createLinearGradient(bx - bw * 0.5, by, bx + bw * 0.5, by + bh);
+                pedestalGrad.addColorStop(0, pedestalPalette[0]);
+                pedestalGrad.addColorStop(0.55, pedestalPalette[1]);
+                pedestalGrad.addColorStop(1, pedestalPalette[2]);
+                ctx.fillStyle = pedestalGrad;
+                ctx.beginPath();
+                ctx.roundRect(bx - bw * 0.5, by - 4, bw, bh * 0.58, [4, 4, 14, 14]);
+                ctx.fill();
                 ctx.restore();
 
                 // Светящиеся руны и заклёпки на корпусе горна (загораются по мере эволюции)
