@@ -332,7 +332,7 @@
                     <div class="flex items-center gap-2 flex-wrap">
                         <h1 class="text-sm sm:text-lg font-black tracking-tight text-white leading-none">Огонь Кликер</h1>
                         <span class="text-[10px] font-extrabold tracking-wide text-amber-300">by Asbest</span>
-                        <span class="text-[9px] text-gray-500 font-bold">v4.2</span>
+                        <span class="text-[9px] text-gray-500 font-bold">v4.3</span>
                     </div>
                     <div class="flex items-center gap-2 mt-1 text-[10px] sm:text-xs text-gray-400">
                         <span id="phoenixBadge" class="hidden text-amber-300 font-bold">🔥 Угли Феникса: <span id="phoenixCountTop">0</span> (+<span id="phoenixBonusTop">0</span>%)</span>
@@ -1706,7 +1706,7 @@
                     renderShopTab();
                 } else if (uiState.activeTab === 'upgrades') {
                     subHeaderBar.classList.remove('hidden');
-                    subHeaderTitle.textContent = `Кузница v4.2 • улучшения и артефакты`;
+                    subHeaderTitle.textContent = `Кузница v4.3 • улучшения и артефакты`;
                     multSelector.classList.add('hidden');
                     renderUpgradesTab();
                 } else if (uiState.activeTab === 'trials') {
@@ -2583,6 +2583,9 @@
                     const boss = uiState.activeBoss.bossObj;
                     uiState.activeBoss = null;
                     document.getElementById('bossOverlay').classList.add('hidden');
+                    // После каждой победы перерисовываем пламя чистыми частицами текущего спектра.
+                    flameParticles.length = 0;
+                    spriteCache.clear();
 
                     const isFirstVictory = !gameState.defeatedBosses.includes(boss.id);
                     if (isFirstVictory) {
