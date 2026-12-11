@@ -301,7 +301,7 @@
         }
 
     
-        /* v3.2 compact corner branding */
+        /* v4.0 compact corner branding */
         #brandBadge { min-height:48px; transition:background .2s ease,border-color .2s ease; }
         .brand-flame-btn { background:radial-gradient(circle,rgba(249,115,22,.24),rgba(127,29,29,.12)); border:1px solid rgba(251,146,60,.28); cursor:pointer; transition:transform .18s ease,box-shadow .18s ease; }
         .brand-flame-btn:active { transform:scale(.92); }
@@ -332,7 +332,7 @@
                     <div class="flex items-center gap-2 flex-wrap">
                         <h1 class="text-sm sm:text-lg font-black tracking-tight text-white leading-none">Огонь Кликер</h1>
                         <span class="text-[10px] font-extrabold tracking-wide text-amber-300">by Asbest</span>
-                        <span class="text-[9px] text-gray-500 font-bold">v3.2</span>
+                        <span class="text-[9px] text-gray-500 font-bold">v4.0</span>
                     </div>
                     <div class="flex items-center gap-2 mt-1 text-[10px] sm:text-xs text-gray-400">
                         <span id="phoenixBadge" class="hidden text-amber-300 font-bold">🔥 Угли Феникса: <span id="phoenixCountTop">0</span> (+<span id="phoenixBonusTop">0</span>%)</span>
@@ -1024,8 +1024,21 @@
                 { id: 'crit_chance_2', name: 'Ионный разряд', desc: '+10% к шансу критической искры.', cost: 42000, icon: '🌩️', type: 'crit_chance', val: 0.10, req: () => gameState.totalSparks >= 15000 },
                 { id: 'spirit_freq', name: 'Маяк для духов огня', desc: 'Блуждающие золотые искры прилетают на 40% чаще.', cost: 9000, icon: '✨', type: 'spirit_cd', val: 0.6, req: () => gameState.totalSparks >= 3000 },
                 { id: 'global_1', name: 'Закалка обсидиана', desc: '+25% ко всей выработке искорок в горне.', cost: 25000, icon: '🌋', type: 'global_mult', val: 1.25, req: () => gameState.totalSparks >= 10000 },
-                { id: 'global_2', name: 'Алхимия вечного жара', desc: '+50% ко всей выработке искорок в горне.', cost: 750000, icon: '🏺', type: 'global_mult', val: 1.50, req: () => gameState.totalSparks >= 250000 }
+                { id: 'global_2', name: 'Алхимия вечного жара', desc: '+50% ко всей выработке искорок в горне.', cost: 750000, icon: '🏺', type: 'global_mult', val: 1.50, req: () => gameState.totalSparks >= 250000 },
+
+                // v4.0 — расширенная кузница: медь, меха и новые ступени раздува
+                { id: 'v4_copper_coil', name: 'Медная обмотка', desc: 'Медные витки усиливают всю выработку на 35%.', cost: 180000, icon: '🟢', type: 'global_mult', val: 1.35, req: () => gameState.totalSparks >= 90000 },
+                { id: 'v4_copper_resonator', name: 'Резонатор Cu²⁺', desc: 'Катализатор меди усиливает производство ещё на 50%.', cost: 4200000, icon: '🧪', type: 'global_mult', val: 1.50, req: () => gameState.totalSparks >= 1800000 },
+                { id: 'v4_bellows_1', name: 'Меха высокого давления', desc: 'Усиливает все генераторы на 40%.', cost: 9500, icon: '🪗', type: 'global_mult', val: 1.40, req: () => (gameState.generators.bellows || 0) >= 8 },
+                { id: 'v4_bellows_2', name: 'Турбина раздува', desc: 'Ещё +60% ко всей выработке.', cost: 950000, icon: '🌪️', type: 'global_mult', val: 1.60, req: () => (gameState.generators.bellows || 0) >= 25 },
+                { id: 'v4_combo_1', name: 'Раскалённые лёгкие', desc: 'Максимальный раздув увеличивается до x3.5.', cost: 3000, icon: '💨', type: 'combo_cap', val: 0.5, req: () => gameState.totalSparks >= 1200 },
+                { id: 'v4_combo_2', name: 'Дыхание саламандры', desc: 'Максимальный раздув увеличивается до x4.0.', cost: 85000, icon: '🐉', type: 'combo_cap', val: 0.5, req: () => gameState.totalSparks >= 35000 },
+                { id: 'v4_combo_3', name: 'Вечный шторм', desc: 'Максимальный раздув увеличивается до x4.5.', cost: 3200000, icon: '🌬️', type: 'combo_cap', val: 0.5, req: () => gameState.totalSparks >= 1400000 },
+                { id: 'v4_obsidian', name: 'Обсидиановый сердечник', desc: 'Глобальная выработка увеличивается в 1.75 раза.', cost: 28000000, icon: '⬛', type: 'global_mult', val: 1.75, req: () => gameState.totalSparks >= 12000000 },
+                { id: 'v4_star_lens', name: 'Линза звёздного жара', desc: 'Собирает рассеянную энергию: x2 ко всему доходу.', cost: 900000000, icon: '🔭', type: 'global_mult', val: 2, req: () => gameState.totalSparks >= 400000000 },
+                { id: 'v4_infinity_forge', name: 'Кузница бесконечности', desc: 'Финальное усиление: x2.5 ко всей выработке.', cost: 160000000000, icon: '♾️', type: 'global_mult', val: 2.5, req: () => gameState.totalSparks >= 80000000000 }
             ];
+            UPGRADES.forEach(u => { u.cost = Math.round(u.cost * 4); });
 
             // --- 4. БОССЫ-ЭЛЕМЕНТАЛИ (ИСПЫТАНИЯ ПЛАМЕНИ) ---
             const BOSSES = [
@@ -1382,7 +1395,7 @@
             }
 
             function getGeneratorCost(gen, level) {
-                return Math.floor(gen.baseCost * getDiscountFactor() * Math.pow(1.20, level));
+                return Math.floor(gen.baseCost * 4 * getDiscountFactor() * Math.pow(1.22, level));
             }
 
             function getBulkPurchaseInfo(gen, owned, mode, currentSparks) {
@@ -1414,11 +1427,17 @@
             // Множитель вех генератора (10, 25, 50, 100 уровней удваивают доход)
             function getMilestoneMult(level) {
                 let m = 1;
-                if (level >= 10) m *= 2;
-                if (level >= 25) m *= 2;
-                if (level >= 50) m *= 2;
-                if (level >= 100) m *= 2;
+                [10, 25, 50, 100, 200, 400, 800, 1600].forEach(mark => { if (level >= mark) m *= 2; });
                 return m;
+            }
+
+            function getComboCap() {
+                let cap = 3;
+                for (const id of gameState.upgrades) {
+                    const u = UPGRADES.find(x => x.id === id);
+                    if (u && u.type === 'combo_cap') cap += u.val;
+                }
+                return cap;
             }
 
             function getGlobalMultiplier() {
@@ -1699,11 +1718,11 @@
                     const singleGain = gen.baseSps * getMilestoneMult(owned) * getGlobalMultiplier();
 
                     // Прогресс до следующей вехи (10, 25, 50, 100)
-                    const milestones = [10, 25, 50, 100];
+                    const milestones = [10, 25, 50, 100, 200, 400, 800, 1600];
                     const nextM = milestones.find(m => owned < m);
                     const milestoneBadge = nextM
                         ? `<span class="text-[10px] text-gray-400">Веха x2: ${owned}/${nextM}</span>`
-                        : `<span class="text-[10px] text-emerald-400 font-bold">Макс. веха x16!</span>`;
+                        : `<span class="text-[10px] text-emerald-400 font-bold">Макс. веха x256!</span>`;
 
                     const card = document.createElement('button');
                     card.type = 'button';
@@ -2380,8 +2399,8 @@
 
                 gameState.stats.clicks += 1;
 
-                // Комбо «Раздув» до x3.0 при быстрых кликах
-                uiState.comboVal = Math.min(3.0, uiState.comboVal + 0.08);
+                // Комбо «Раздув»: предел растёт вместе с улучшениями
+                uiState.comboVal = Math.min(getComboCap(), uiState.comboVal + 0.08);
                 uiState.comboDecayTimer = 1.6;
                 if (uiState.comboVal > gameState.stats.maxComboReached) {
                     gameState.stats.maxComboReached = uiState.comboVal;
@@ -2764,6 +2783,26 @@
                 ctx.fillStyle = vignette;
                 ctx.fillRect(0, 0, width, height);
 
+                // v4.0: окружение меняется вместе с эволюцией горна.
+                const worldTier = profile.stageIndex;
+                if (worldTier >= 2) {
+                    const sky = ctx.createLinearGradient(0, 0, 0, height * 0.72);
+                    sky.addColorStop(0, worldTier >= 10 ? 'rgba(24,18,58,0.42)' : 'rgba(80,35,12,0.20)');
+                    sky.addColorStop(1, 'rgba(0,0,0,0)');
+                    ctx.fillStyle = sky;
+                    ctx.fillRect(0, 0, width, height * 0.72);
+                }
+                if (worldTier >= 4) {
+                    const starCount = Math.min(46, 8 + worldTier * 2);
+                    for (let i = 0; i < starCount; i++) {
+                        const sx = (i * 97.31) % width;
+                        const sy = (i * 53.77) % Math.max(1, height * 0.58);
+                        const twinkle = 0.25 + 0.35 * (0.5 + 0.5 * Math.sin(time * (1 + i * 0.07) + i));
+                        ctx.fillStyle = 'rgba(210,225,255,' + twinkle + ')';
+                        ctx.fillRect(sx, sy, worldTier >= 12 ? 2 : 1.4, worldTier >= 12 ? 2 : 1.4);
+                    }
+                }
+
                 // Ореол пламени
                 const flicker = 1 + Math.sin(time * 18) * 0.03 + Math.cos(time * 27) * 0.02;
                 const glowRadius = lerp(130, 460, Math.min(1, smoothPower)) * flicker;
@@ -2810,8 +2849,26 @@
                 const bw = burner.width;
                 const bh = burner.height;
 
-                const stemW = bw * 0.36;
+                const stemW = bw * (worldTier >= 12 ? 0.48 : 0.36);
                 ctx.drawImage(textures.metalCanvas, bx - stemW * 0.5, by + bh * 0.25, stemW, 28);
+                // Постамент меняет материал по мере развития.
+                const pedestalPalette = worldTier >= 18 ? ['#dbeafe','#64748b','#a78bfa']
+                    : worldTier >= 12 ? ['#312e81','#6366f1','#22d3ee']
+                    : worldTier >= 7 ? ['#064e3b','#10b981','#a7f3d0']
+                    : worldTier >= 4 ? ['#1e3a8a','#38bdf8','#bae6fd']
+                    : worldTier >= 2 ? ['#78350f','#d97706','#fcd34d']
+                    : ['#272b36','#4b5563','#9ca3af'];
+                ctx.save();
+                ctx.globalAlpha = 0.22 + Math.min(0.35, worldTier * 0.018);
+                const pedestalGrad = ctx.createLinearGradient(bx - bw * 0.5, by, bx + bw * 0.5, by + bh);
+                pedestalGrad.addColorStop(0, pedestalPalette[0]);
+                pedestalGrad.addColorStop(0.55, pedestalPalette[1]);
+                pedestalGrad.addColorStop(1, pedestalPalette[2]);
+                ctx.fillStyle = pedestalGrad;
+                ctx.beginPath();
+                ctx.roundRect(bx - bw * 0.5, by - 4, bw, bh * 0.58, [4, 4, 14, 14]);
+                ctx.fill();
+                ctx.restore();
 
                 ctx.beginPath();
                 ctx.ellipse(bx, by + bh * 0.72, bw * 0.62, 10, 0, 0, Math.PI * 2);
@@ -2839,6 +2896,23 @@
                     ctx.fillStyle = isLit ? `rgba(${r}, ${g}, ${b}, 0.95)` : 'rgba(255, 255, 255, 0.18)';
                     ctx.fill();
                 });
+
+                // Дополнительные кольца и боковые опоры открываются на поздних этапах.
+                if (worldTier >= 3) {
+                    ctx.save();
+                    ctx.strokeStyle = 'rgba(' + r + ',' + g + ',' + b + ',0.58)';
+                    ctx.lineWidth = worldTier >= 12 ? 4 : 2;
+                    ctx.beginPath();
+                    ctx.ellipse(bx, by + bh * 0.72, bw * (worldTier >= 12 ? 0.78 : 0.68), 13 + Math.min(8, worldTier), 0, 0, Math.PI * 2);
+                    ctx.stroke();
+                    if (worldTier >= 8) {
+                        [-1, 1].forEach(side => {
+                            ctx.fillStyle = pedestalPalette[1];
+                            ctx.fillRect(bx + side * bw * 0.58 - 3, by + 2, 6, bh * 0.82);
+                        });
+                    }
+                    ctx.restore();
+                }
 
                 // Обод жаровни
                 ctx.beginPath();
@@ -2892,7 +2966,7 @@
                 ctx.globalAlpha = 1;
 
                 // Орбитальные плазменные искры для 8-й стадии (Звёздная Сверхновая)
-                if (profile.stageIndex === 7) {
+                if (profile.stageIndex >= 7) {
                     for (let k = 0; k < 4; k++) {
                         const ang = time * 3.2 + (k * Math.PI * 0.5);
                         const ox = bx + Math.cos(ang) * (bw * 0.62);
