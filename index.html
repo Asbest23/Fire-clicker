@@ -1909,7 +1909,7 @@
                     card.innerHTML = `
                         <div class="flex items-center gap-3">
                             <div class="w-16 h-16 rounded-xl bg-black/50 border border-white/10 overflow-hidden shrink-0 shadow-lg">
-                                <img src="${BOSS_PORTRAITS[boss.id]}" alt="${boss.name}" loading="lazy" decoding="async" class="w-full h-full object-cover">
+                                ${BOSS_PORTRAITS[boss.id] ? `<img src="${BOSS_PORTRAITS[boss.id]}" alt="${boss.name}" loading="lazy" decoding="async" class="w-full h-full object-cover">` : `<div class="w-full h-full flex items-center justify-center text-3xl">${boss.icon}</div>`}
                             </div>
                             <div class="flex-1 min-w-0">
                                 <div class="flex items-center justify-between gap-2">
@@ -1954,6 +1954,7 @@
                 document.getElementById('bossOverlayName').textContent = `${boss.icon} ${boss.name}`;
                 const bossPortrait = document.getElementById('bossOverlayPortrait');
                 bossPortrait.src = BOSS_PORTRAITS[boss.id] || '';
+                bossPortrait.style.display = BOSS_PORTRAITS[boss.id] ? 'block' : 'none';
                 bossPortrait.alt = boss.name;
                 document.getElementById('bossDamageText').textContent = 'Урон: 0';
                 document.getElementById('bossDpsText').textContent = 'DPS: 0';
