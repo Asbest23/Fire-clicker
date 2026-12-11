@@ -1129,7 +1129,7 @@
                 { id: 'a_combo_max', name: 'Мастер раздува x3', desc: 'Достигните максимального комбо раздува x3.0.', check: s => s.stats.maxComboReached >= 3.0 },
                 { id: 'a_spirit_1', name: 'Ловец духов', desc: 'Поймайте блуждающую золотую искру.', check: s => s.stats.spiritsCaught >= 1 },
                 { id: 'a_boss_1', name: 'Укротитель саламандры', desc: 'Победите первого босса-элементаля.', check: s => s.defeatedBosses.length >= 1 },
-                { id: 'a_boss_all', name: 'Покоритель стихий', desc: 'Победите всех 4 боссов-элементалей.', check: s => s.defeatedBosses.length >= 4 },
+                { id: 'a_boss_all', name: 'Покоритель стихий', desc: 'Победите первых четырёх боссов-элементалей.', check: s => s.defeatedBosses.length >= 4 },
                 { id: 'a_upgrades_10', name: 'Алхимик-теоретик', desc: 'Изучите 10 улучшений в кузнице.', check: s => s.upgrades.length >= 10 },
                 { id: 'a_prestige_1', name: 'Перерождённый из пепла', desc: 'Совершите перерождение Феникса.', check: s => s.stats.prestiges >= 1 },
                 { id: 'a_phoenix_25', name: 'Бессмертный Феникс', desc: 'Накопите 25 Углей Феникса.', check: s => s.phoenixEmbers >= 25 },
@@ -1165,7 +1165,19 @@
                 { id: 'a_boss_3', name: 'Триумф стихий', desc: 'Победите трёх разных боссов.', check: s => s.defeatedBosses.length >= 3 },
                 { id: 'a_prestige_5', name: 'Пять жизней Феникса', desc: 'Совершите 5 перерождений.', check: s => s.stats.prestiges >= 5 },
                 { id: 'a_phoenix_10', name: 'Пепельный магнат', desc: 'Накопите 10 Углей Феникса.', check: s => s.phoenixEmbers >= 10 },
-                { id: 'a_phoenix_50', name: 'Вечное возрождение', desc: 'Накопите 50 Углей Феникса.', check: s => s.phoenixEmbers >= 50 }
+                { id: 'a_phoenix_50', name: 'Вечное возрождение', desc: 'Накопите 50 Углей Феникса.', check: s => s.phoenixEmbers >= 50 },
+                // Испытания обновления 4.2: духи, боссы и артефакты.
+                { id: 'a_spirit_25', name: 'Знакомый духам', desc: 'Поймайте 25 золотых духов пламени.', check: s => (s.stats.spiritsCaught || 0) >= 25 },
+                { id: 'a_spirit_50', name: 'Повелитель духов', desc: 'Поймайте 50 золотых духов пламени.', check: s => (s.stats.spiritsCaught || 0) >= 50 },
+                { id: 'a_spirit_100', name: 'Легенда огненных духов', desc: 'Поймайте 100 золотых духов пламени.', check: s => (s.stats.spiritsCaught || 0) >= 100 },
+                { id: 'a_void_titan', name: 'Покоритель Пустоты', desc: 'Победите Титана Пустоты.', check: s => (s.defeatedBosses || []).includes('void_titan') },
+                { id: 'a_ancient_phoenix', name: 'Пепел легенды', desc: 'Победите Древнего Феникса.', check: s => (s.defeatedBosses || []).includes('phoenix_ancient') },
+                { id: 'a_all_6_bosses', name: 'Верховный укротитель', desc: 'Победите всех шесть боссов.', check: s => (s.defeatedBosses || []).length >= 6 },
+                { id: 'a_materials_5', name: 'Собиратель реликвий', desc: 'Соберите 5 редких материалов.', check: s => Object.values(s.rareMaterials || {}).reduce((a,b) => a + b, 0) >= 5 },
+                { id: 'a_materials_20', name: 'Хранитель сокровищ', desc: 'Соберите 20 редких материалов.', check: s => Object.values(s.rareMaterials || {}).reduce((a,b) => a + b, 0) >= 20 },
+                { id: 'a_artifact_1', name: 'Первый артефакт', desc: 'Создайте первый артефакт в кузнице.', check: s => (s.artifacts || []).length >= 1 },
+                { id: 'a_artifacts_3', name: 'Коллекция реликвий', desc: 'Создайте 3 артефакта.', check: s => (s.artifacts || []).length >= 3 },
+                { id: 'a_artifacts_all', name: 'Архивариус вечности', desc: 'Создайте все 6 артефактов.', check: s => (s.artifacts || []).length >= 6 }
             ];
 
             // --- 7. СОСТОЯНИЕ ИГРЫ И СОХРАНЕНИЕ ---
@@ -2309,9 +2321,10 @@
                 y: 0,
                 vx: 0,
                 vy: 0,
-                radius: 22,
+                radius: 27,
                 phase: 0,
-                spawnCooldown: 16
+                lifeLeft: 0,
+                spawnCooldown: 8
             };
 
             // Процедурные offscreen-текстуры базальта и шлифованного чугуна
@@ -2498,7 +2511,7 @@
             function catchGoldenSpirit(clientX, clientY) {
                 goldenSpirit.active = false;
                 const spiritMod = gameState.upgrades.includes('spirit_freq') ? 0.6 : 1.0;
-                goldenSpirit.spawnCooldown = (22 + Math.random() * 14) * spiritMod;
+                goldenSpirit.spawnCooldown = (16 + Math.random() * 10) * spiritMod;
                 gameState.stats.spiritsCaught += 1;
 
                 const bonus = Math.max(50, Math.floor(getTotalSPS() * 20 + getClickPower() * 15));
@@ -2720,26 +2733,37 @@
                     }
                 }
 
-                // Блуждающий дух пламени
+                // Дух пламени: появляется внутри экрана и остаётся доступным для ловли.
                 if (!goldenSpirit.active) {
                     goldenSpirit.spawnCooldown -= dt;
                     if (goldenSpirit.spawnCooldown <= 0) {
                         goldenSpirit.active = true;
                         const fromLeft = Math.random() > 0.5;
-                        goldenSpirit.x = fromLeft ? -25 : width + 25;
-                        goldenSpirit.y = height * (0.28 + Math.random() * 0.32);
-                        goldenSpirit.vx = fromLeft ? lerp(58, 90, Math.random()) : -lerp(58, 90, Math.random());
-                        goldenSpirit.vy = (Math.random() - 0.5) * 20;
+                        goldenSpirit.x = width * (fromLeft ? 0.22 : 0.78);
+                        goldenSpirit.y = Math.max(90, Math.min(height - 90, height * (0.40 + Math.random() * 0.20)));
+                        goldenSpirit.vx = fromLeft ? lerp(24, 38, Math.random()) : -lerp(24, 38, Math.random());
+                        goldenSpirit.vy = (Math.random() - 0.5) * 10;
                         goldenSpirit.phase = Math.random() * Math.PI * 2;
+                        goldenSpirit.lifeLeft = 16;
                     }
                 } else {
-                    goldenSpirit.phase += dt * 4.5;
+                    goldenSpirit.phase += dt * 3.2;
+                    goldenSpirit.lifeLeft -= dt;
                     goldenSpirit.x += goldenSpirit.vx * dt;
-                    goldenSpirit.y += (goldenSpirit.vy + Math.sin(goldenSpirit.phase) * 35) * dt;
-                    if (goldenSpirit.x < -60 || goldenSpirit.x > width + 60) {
+                    goldenSpirit.y += (goldenSpirit.vy + Math.sin(goldenSpirit.phase) * 22) * dt;
+                    const minX = goldenSpirit.radius + 12;
+                    const maxX = Math.max(minX, width - goldenSpirit.radius - 12);
+                    if (goldenSpirit.x < minX || goldenSpirit.x > maxX) {
+                        goldenSpirit.vx *= -1;
+                        goldenSpirit.x = Math.max(minX, Math.min(maxX, goldenSpirit.x));
+                    }
+                    const minY = goldenSpirit.radius + 90;
+                    const maxY = Math.max(minY, height - goldenSpirit.radius - 65);
+                    goldenSpirit.y = Math.max(minY, Math.min(maxY, goldenSpirit.y));
+                    if (goldenSpirit.lifeLeft <= 0) {
                         goldenSpirit.active = false;
                         const spiritMod = gameState.upgrades.includes('spirit_freq') ? 0.6 : 1.0;
-                        goldenSpirit.spawnCooldown = (22 + Math.random() * 14) * spiritMod;
+                        goldenSpirit.spawnCooldown = (16 + Math.random() * 10) * spiritMod;
                     }
                 }
 
@@ -3083,16 +3107,32 @@
 
                 // Блуждающая золотая искра (Дух Пламени)
                 if (goldenSpirit.active) {
-                    const pulse = 1 + Math.sin(time * 9) * 0.16;
+                    const pulse = 1 + Math.sin(time * 7) * 0.14;
                     const rad = goldenSpirit.radius * pulse;
-                    const gGrad = ctx.createRadialGradient(goldenSpirit.x, goldenSpirit.y, 2, goldenSpirit.x, goldenSpirit.y, rad * 1.9);
-                    gGrad.addColorStop(0, 'rgba(255, 255, 245, 1)');
-                    gGrad.addColorStop(0.35, 'rgba(250, 204, 21, 0.88)');
+                    ctx.save();
+                    ctx.shadowColor = '#facc15';
+                    ctx.shadowBlur = 24;
+                    const gGrad = ctx.createRadialGradient(goldenSpirit.x, goldenSpirit.y, 2, goldenSpirit.x, goldenSpirit.y, rad * 2.2);
+                    gGrad.addColorStop(0, 'rgba(255, 255, 250, 1)');
+                    gGrad.addColorStop(0.30, 'rgba(253, 224, 71, 0.98)');
+                    gGrad.addColorStop(0.62, 'rgba(245, 158, 11, 0.72)');
                     gGrad.addColorStop(1, 'rgba(245, 158, 11, 0)');
                     ctx.fillStyle = gGrad;
                     ctx.beginPath();
-                    ctx.arc(goldenSpirit.x, goldenSpirit.y, rad * 1.9, 0, Math.PI * 2);
+                    ctx.arc(goldenSpirit.x, goldenSpirit.y, rad * 2.2, 0, Math.PI * 2);
                     ctx.fill();
+                    ctx.shadowBlur = 0;
+                    ctx.lineWidth = 2.5;
+                    ctx.strokeStyle = 'rgba(255,245,170,0.95)';
+                    ctx.beginPath();
+                    ctx.arc(goldenSpirit.x, goldenSpirit.y, rad * 0.82, 0, Math.PI * 2);
+                    ctx.stroke();
+                    ctx.fillStyle = '#fffde7';
+                    ctx.font = 'bold 25px Inter, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('✦', goldenSpirit.x, goldenSpirit.y);
+                    ctx.restore();
                 }
             }
 
