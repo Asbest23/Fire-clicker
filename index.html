@@ -112,13 +112,17 @@
         }
 
         /* Уведомление о достижении */
+        /* Контейнер уже центрирует уведомление; анимация двигает его только по вертикали. */
         @keyframes toastSlide {
-            0% { transform: translate(-50%, -130%); opacity: 0; }
-            12% { transform: translate(-50%, 0); opacity: 1; }
-            88% { transform: translate(-50%, 0); opacity: 1; }
-            100% { transform: translate(-50%, -130%); opacity: 0; }
+            0% { transform: translateY(-130%); opacity: 0; }
+            12% { transform: translateY(0); opacity: 1; }
+            88% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-130%); opacity: 0; }
         }
         .achievement-toast {
+            width:100%;
+            min-width:0;
+            max-width:100%;
             animation: toastSlide 4.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
